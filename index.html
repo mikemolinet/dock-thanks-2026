@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A thank-you from Dock</title>
+<style>
+  :root { --ink:#111; --muted:#666; --line:#e6e3dd; --bg:#faf8f4; --card:#fff; --accent:#111; --sel:#1f6f4a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 48px 20px 80px; }
+  header h1 { font-size: 34px; line-height:1.15; margin: 0 0 12px; letter-spacing:-0.02em; }
+  header p { font-size: 17px; color: var(--muted); margin: 0 0 6px; max-width: 640px; }
+  .brand { font-weight:700; letter-spacing:.02em; font-size:14px; margin-bottom:28px; }
+  h2 { font-size: 20px; margin: 40px 0 14px; }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .filters button { border:1px solid var(--line); background:var(--card); padding:6px 12px; border-radius:999px; font-size:14px; cursor:pointer; }
+  .filters button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap:16px; }
+  .item { background:var(--card); border:2px solid var(--line); border-radius:14px; overflow:hidden; cursor:pointer; display:flex; flex-direction:column; transition: border-color .15s; }
+  .item:hover { border-color:#bbb; }
+  .item.sel { border-color: var(--sel); box-shadow: 0 0 0 3px rgba(31,111,74,.15); }
+  .item img { width:100%; aspect-ratio: 4/3; object-fit: cover; background:#eee; display:block; }
+  .item .body { padding:12px 14px 14px; display:flex; flex-direction:column; gap:4px; flex:1; }
+  .item .from { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+  .item .name { font-weight:600; font-size:15px; }
+  .item .meta { font-size:13px; color:var(--muted); margin-top:auto; }
+  .item .us { font-size:12px; color:#9a5b00; }
+  form { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; max-width:640px; }
+  label { display:block; font-size:14px; font-weight:600; margin:14px 0 6px; }
+  input, select, textarea { width:100%; padding:10px 12px; border:1px solid #d4d0c8; border-radius:8px; font-size:15px; font-family:inherit; background:#fff; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+  .row3 { display:grid; grid-template-columns: 2fr 1fr 1fr; gap:12px; }
+  .picked { font-size:15px; padding:10px 12px; background:#f1f7f3; border-radius:8px; margin-top:4px; }
+  .picked.none { background:#f6f4ef; color:var(--muted); }
+  button.submit { margin-top:22px; background:var(--ink); color:#fff; border:0; padding:13px 20px; border-radius:10px; font-size:16px; font-weight:600; cursor:pointer; width:100%; }
+  button.submit:disabled { opacity:.5; cursor:not-allowed; }
+  .fine { font-size:13px; color:var(--muted); margin-top:12px; }
+  .done { display:none; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:32px; max-width:640px; }
+  .err { color:#a33; font-size:14px; margin-top:10px; display:none; }
+  @media (max-width:600px){ .row,.row3{grid-template-columns:1fr;} header h1{font-size:28px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">DOCK</div>
+  <header>
+    <h1 id="hello">A thank-you from all of us at Dock</h1>
+    <p>Thanks for building with Dock this year. Pick one treat below and tell us where to send it. It's on us, and it ships in time for the holidays.</p>
+    <p class="fine">- Mike &amp; Govind</p>
+  </header>
+
+  <h2>1. Pick your gift</h2>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+
+  <h2>2. Where should we send it?</h2>
+  <form id="f" novalidate>
+    <label>Your pick</label>
+    <div class="picked none" id="picked">Nothing picked yet. Choose a gift above.</div>
+    <label for="fullname">Recipient name</label>
+    <input id="fullname" required autocomplete="name">
+    <label for="a1">Street address</label>
+    <input id="a1" required autocomplete="address-line1">
+    <label for="a2">Apt, suite, etc. (optional)</label>
+    <input id="a2" autocomplete="address-line2">
+    <div class="row3">
+      <div><label for="city">City</label><input id="city" required autocomplete="address-level2"></div>
+      <div><label for="state">State / Province</label><input id="state" required autocomplete="address-level1"></div>
+      <div><label for="zip">ZIP / Postal code</label><input id="zip" required autocomplete="postal-code"></div>
+    </div>
+    <div class="row">
+      <div><label for="country">Country</label>
+        <select id="country"><option value="US">United States</option><option value="CA">Canada</option></select></div>
+      <div><label for="phone">Phone (for delivery only)</label><input id="phone" required autocomplete="tel"></div>
+    </div>
+    <label for="note">Anything we should know? (optional)</label>
+    <textarea id="note" rows="2" placeholder="e.g. leave at the front desk, dietary notes"></textarea>
+    <button class="submit" id="go" type="submit" disabled>Send my gift</button>
+    <div class="err" id="err"></div>
+    <p class="fine">We only use your address to ship this gift. Please pick by <b id="deadline">Tuesday, Dec 9</b>.</p>
+  </form>
+
+  <div class="done" id="done">
+    <h2 style="margin-top:0">You're all set 🎁</h2>
+    <p id="doneText">Thanks! We'll place your order and it'll arrive before the holidays.</p>
+  </div>
+</div>
+
+<script>
+// ---- Config ----
+const HOOK = "https://trydock.ai/api/hooks/whk_gI14Y42TAX25qgtUv3JuJOoKVr3x5V02fajPhRV0EO4";
+const CATALOG = [{"id": "ina-coconut", "name": "Ina's Coconut Cake (6\")", "category": "Cakes", "ca": true, "image": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/229171/241030_GoldBelly_01_InaGarten_CoconutCake-NoMemoir-188-MAIN_STACKED.jpg?ixlib=rails-3.1.0&fit=crop&w=800&h=600", "url": "https://www.goldbelly.com/restaurants/ina-gartens-barefoot-contessa/1-inas-coconut-cake", "blurb": "Ina's famous coconut cake. 1,900+ sent this year.", "from": "Ina Garten's Barefoot Contessa"}, {"id": "doans-bundt", "name": "White Chocolate Coconut Bundt Cake", "category": "Cakes", "ca": false, "image": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/181679/Doan_s-Bakery-Coconut-Cake-11.11.19-72dpi-35-1x1.jpg?ixlib=rails-3.1.0&fit=crop&w=800&h=600", "url": "https://www.goldbelly.com/restaurants/doans-bakery/white-chocolate-coconut-bundt-cake", "blurb": "Goldbelly's #1 best seller.", "from": "Doan's Bakery"}, {"id": "blackout-cake", "name": "Brooklyn Blackout Cake", "category": "Chocolate", "ca": false, "image": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/179889/BrooklynBlackout-Blackout-Cake-6.jpg?ixlib=rails-3.1.0&fit=crop&w=800&h=600", "url": "https://www.goldbelly.com/restaurants/brooklyn-blackout-co/brooklyn-blackout-cake", "blurb": "The legendary Brooklyn chocolate cake.", "from": "Brooklyn Blackout Co."}, {"id": "ina-beatty", "name": "Beatty's Chocolate Cake (6\")", "category": "Chocolate", "ca": true, "image": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/165973/Ina-Garten-Beatty_s-Chocolate-Cake-3.31.22-45-Edit-72ppi-1x1.jpg?ixlib=rails-3.1.0&fit=crop&w=800&h=600", "url": "https://www.goldbelly.com/restaurants/ina-gartens-barefoot-contessa/beattys-chocolate-cake", "blurb": "Ina's go-to chocolate cake.", "from": "Ina Garten's Barefoot Contessa"}, {"id": "smith-island", "name": "Original Chocolate Smith Island Cake", "category": "Chocolate", "ca": true, "image": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/231446/23_SmithIsland_ChocolateCake_414-MAIN_STACKED-Edited72.jpg?ixlib=rails-3.1.0&fit=crop&w=800&h=600", "url": "https://www.goldbelly.com/restaurants/smith-island-baking-company/classic-chocolate-smith-island-cake", "blurb": "Maryland's ten-layer state cake.", "from": "Smith Island Baking Co."}, {"id": "jg-molten", "name": "Original Molten Chocolate Cake", "category": "Chocolate", "ca": true, "image": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/257853/Jean-George_Cropssolo.jpg?ixlib=rails-3.1.0&fit=crop&w=800&h=600", "url": "https://www.goldbelly.com/restaurants/jean-georges/molten-chocolate-cake", "blurb": "The original molten cake, from Jean-Georges.", "from": "Jean-Georges"}, {"id": "martha-caramel", "name": "Salted Caramel Chocolate Cake (9\")", "category": "Chocolate", "ca": true, "image": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/206164/martha_stewart_01_9612.jpg?ixlib=rails-3.1.0&fit=crop&w=800&h=600", "url": "https://www.goldbelly.com/restaurants/martha-stewart/marthas-salted-caramel-chocolate-cake", "blurb": "Martha's salted caramel chocolate layer cake.", "from": "Martha Stewart"}, {"id": "piecaken", "name": "Christmas PieCaken", "category": "Cakes", "ca": true, "image": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/206186/2023.09.13_Gold_Belly3685.png?ixlib=rails-3.1.0&fit=crop&w=800&h=600", "url": "https://www.goldbelly.com/restaurants/the-piecaken-shop/the-goldbelly-christmas-piecaken", "blurb": "Pie baked inside cake. Peak holiday.", "from": "PieCaken Bakeshop"}, {"id": "prantl-torte", "name": "Burnt Almond Torte", "category": "Cakes", "ca": true, "image": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/206156/prantis_bakery_01_9537.jpg?ixlib=rails-3.1.0&fit=crop&w=800&h=600", "url": "https://www.goldbelly.com/restaurants/prantls-bakery/15395-burnt-almond-torte", "blurb": "Pittsburgh's famous almond torte.", "from": "Prantl's Bakery"}, {"id": "oneg-babka", "name": "Double Chocolate Babka", "category": "Cookies & treats", "ca": true, "image": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/284858/Oneg-Babka-2_1x1.png?ixlib=rails-3.1.0&fit=crop&w=800&h=600", "url": "https://www.goldbelly.com/restaurants/oneg-bakery/double-chocolate-babka", "blurb": "Brooklyn's best babka.", "from": "Oneg Bakery"}, {"id": "levain-tin", "name": "Cookie Gift Tin (8 cookies)", "category": "Cookies & treats", "ca": false, "image": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/206340/levain_01_0762.jpg?ixlib=rails-3.1.0&fit=crop&w=800&h=600", "url": "https://www.goldbelly.com/restaurants/levain-bakery/jumbo-cookie-gift-tin", "blurb": "NYC's famous six-ounce cookies.", "from": "Levain Bakery"}, {"id": "bw-cookies", "name": "Classic Black & White Cookies (12)", "category": "Cookies & treats", "ca": true, "image": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/254316/251009_GB_Brooklyn_Blackout_345_copy-1x1.jpg?ixlib=rails-3.1.0&fit=crop&w=800&h=600", "url": "https://www.goldbelly.com/restaurants/brooklyn-blackout-co/brooklyn-blackout-large-classic-black-and-white-cookies", "blurb": "The New York classic.", "from": "Brooklyn Blackout Co."}, {"id": "4th-street", "name": "32 Mini Cookies", "category": "Cookies & treats", "ca": true, "image": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/285202/Holiday_Tin_GB.avif?ixlib=rails-3.1.0&fit=crop&w=800&h=600", "url": "https://www.goldbelly.com/restaurants/famous-4th-street-cookie-co/mini-cookies-32-pack", "blurb": "Philly's famous cookies, holiday tin.", "from": "Famous 4th Street Cookie Co."}, {"id": "lou-malnati", "name": "2 Deep Dish Pizzas", "category": "Savory", "ca": false, "image": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/193176/Lou-Malnatis-Pizza-2-pack.jpg?ixlib=rails-3.1.0&fit=crop&w=800&h=600", "url": "https://www.goldbelly.com/restaurants/lou-malnatis-pizzeria/2-lou-malnatis-deep-dish-pizzas", "blurb": "Chicago deep dish, the real thing.", "from": "Lou Malnati's"}, {"id": "pequods", "name": "Pan-Style Deep Dish (2 pack)", "category": "Savory", "ca": true, "image": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/137018/Pequods-CYO-2-Pack-Product.jpg?ixlib=rails-3.1.0&fit=crop&w=800&h=600", "url": "https://www.goldbelly.com/restaurants/pequods-pizza/pan-style-deep-dish-pizza-choose-your-own-2-pack", "blurb": "Caramelized-crust Chicago pan pizza.", "from": "Pequod's Pizza"}, {"id": "ess-a-bagel", "name": "2 Dozen NYC Bagels", "category": "Savory", "ca": true, "image": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/190344/Essa-mini-bagels-product1.jpg?ixlib=rails-3.1.0&fit=crop&w=800&h=600", "url": "https://www.goldbelly.com/restaurants/ess-a-bagel/essa-bagel-bakers-dozen-kosher-buy-1-get-1-free", "blurb": "Two dozen classic New York bagels.", "from": "Ess-a-Bagel"}, {"id": "central-bbq", "name": "Ribs & Pulled Pork Dinner for 4", "category": "Savory", "ca": false, "image": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/72109/ribs-and-pulled-pork-dinner-for-4.15ef30685e6b5410945f72a42cea2b9c.jpg?ixlib=rails-3.1.0&fit=crop&w=800&h=600", "url": "https://www.goldbelly.com/restaurants/central-bbq/17352-ribs-and-pulled-pork-small-combo-pack", "blurb": "Memphis ribs and pulled pork.", "from": "Central BBQ (Memphis)"}];
+
+// ---- Personal link ----
+const q = new URLSearchParams(location.search);
+const token = (q.get("t") || "").trim();
+const first = (q.get("n") || "").trim();
+if (first) document.getElementById("hello").textContent = "Thank you, " + first + "!";
+
+let choice = null, filter = "All";
+const cats = ["All", ...Array.from(new Set(CATALOG.map(i => i.category)))];
+const fEl = document.getElementById("filters");
+cats.forEach(c => { const b = document.createElement("button"); b.type="button"; b.textContent=c; if(c===filter) b.className="on";
+  b.onclick=()=>{ filter=c; [...fEl.children].forEach(x=>x.className = x.textContent===c?"on":""); render(); }; fEl.appendChild(b); });
+
+function render(){
+  const g = document.getElementById("grid"); g.innerHTML="";
+  CATALOG.filter(i => filter==="All" || i.category===filter).forEach(i => {
+    const d = document.createElement("div"); d.className = "item" + (choice && choice.id===i.id ? " sel":"");
+    d.innerHTML = `<img alt="" loading="lazy" src="${i.image||""}"><div class="body"><div class="from">${i.from}</div><div class="name">${i.name}</div>${i.ca?"":'<div class="us">US addresses only</div>'}<div class="meta">${i.blurb||""}</div></div>`;
+    d.onclick = () => { choice = i; render(); upd(); document.getElementById("country").value = i.ca ? document.getElementById("country").value : "US"; };
+    g.appendChild(d);
+  });
+}
+function upd(){
+  const p = document.getElementById("picked");
+  if (choice) { p.className="picked"; p.textContent = choice.from + " · " + choice.name; }
+  document.getElementById("go").disabled = !choice;
+}
+render();
+
+document.getElementById("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const err = document.getElementById("err"); err.style.display="none";
+  const v = id => document.getElementById(id).value.trim();
+  const need = ["fullname","a1","city","state","zip","phone"];
+  if (!choice || need.some(id => !v(id))) { err.textContent = "Please pick a gift and fill in every required field."; err.style.display="block"; return; }
+  if (v("country")==="CA" && !choice.ca) { err.textContent = "That gift ships to US addresses only. Please pick one marked for Canada too."; err.style.display="block"; return; }
+  const payload = { type:"gift_pick", token, first, title: v("fullname") + " · " + choice.name,
+    choice_id: choice.id, choice: choice.from + " · " + choice.name, name: v("fullname"),
+    address1: v("a1"), address2: v("a2"), city: v("city"), state: v("state"), zip: v("zip"),
+    country: v("country"), phone: v("phone"), note: v("note"), submitted_at: new Date().toISOString() };
+  document.getElementById("go").disabled = true;
+  try {
+    await fetch(HOOK, { method:"POST", mode:"no-cors", headers:{ "Content-Type":"text/plain" }, body: JSON.stringify(payload) });
+    document.getElementById("f").style.display="none";
+    document.getElementById("doneText").textContent = "Thanks" + (first? ", " + first : "") + "! You picked " + choice.name + " from " + choice.from + ". We'll place the order and it'll arrive before the holidays.";
+    document.getElementById("done").style.display="block";
+    window.scrollTo({top: document.getElementById("done").offsetTop - 20, behavior:"smooth"});
+  } catch (x) {
+    err.textContent = "Something went wrong sending that. Please try again, or reply to Mike's email."; err.style.display="block";
+    document.getElementById("go").disabled = false;
+  }
+});
+</script>
+</body>
+</html>
