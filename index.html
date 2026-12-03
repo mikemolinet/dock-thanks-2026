@@ -109,8 +109,8 @@ function render(){
   const g = document.getElementById("grid"); g.innerHTML="";
   CATALOG.filter(i => filter==="All" || i.category===filter).forEach(i => {
     const d = document.createElement("div"); d.className = "item" + (choice && choice.id===i.id ? " sel":"");
-    d.innerHTML = `<img alt="" loading="lazy" src="${i.image||""}"><div class="body"><div class="from">${i.from}</div><div class="name">${i.name}</div>${i.ca?"":'<div class="us">US addresses only</div>'}<div class="meta">${i.blurb||""}</div></div>`;
-    d.onclick = () => { choice = i; render(); upd(); document.getElementById("country").value = i.ca ? document.getElementById("country").value : "US"; };
+    d.innerHTML = `<img alt="" loading="eager" src="${i.image||""}"><div class="body"><div class="from">${i.from}</div><div class="name">${i.name}</div>${i.ca?"":'<div class="us">US addresses only</div>'}<div class="meta">${i.blurb||""}</div></div>`;
+    d.dataset.id = i.id; d.onclick = () => { choice = i; document.querySelectorAll('.item').forEach(x => x.classList.toggle('sel', x.dataset.id === i.id)); upd(); if (!i.ca) document.getElementById("country").value = "US"; };
     g.appendChild(d);
   });
 }
