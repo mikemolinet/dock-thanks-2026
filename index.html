@@ -62,9 +62,9 @@
 <div class="wrap">
   <div class="top"><a class="logo" href="https://trydock.ai"><img src="orb.webp" alt="">Dock</a></div>
   <header>
-    <div class="chip">Happy holidays</div>
+    <div class="chip">A thank-you from Dock</div>
     <h1 id="hello">A thank-you from all of us at Dock</h1>
-    <p>Thanks for building with Dock this year. Pick one treat below and tell us where to send it. It's on us, and it ships in time for the holidays.</p>
+    <p>Thanks for building with Dock. Pick one treat below and tell us where to send it. It's on us, and we'll ship it right away.</p>
     <p class="sig">- Mike &amp; Govind</p>
   </header>
 
@@ -96,12 +96,12 @@
     <textarea id="note" rows="2" placeholder="e.g. leave at the front desk, dietary notes"></textarea>
     <button class="submit" id="go" type="submit" disabled><img src="orb.webp" alt="">Send my gift</button>
     <div class="err" id="err"></div>
-    <p class="fine">We only use your address to ship this gift. Please pick by <b id="deadline">Tuesday, Dec 9</b>.</p>
+    <p class="fine">We only use your address to ship this gift. Please pick in the next few days and we'll ship it right away.</p>
   </form>
 
   <div class="done" id="done">
     <h2 style="margin-top:0">You're all set 🎁</h2>
-    <p id="doneText">Thanks! We'll place your order and it'll arrive before the holidays.</p>
+    <p id="doneText">Thanks! We'll place your order and ship it right away.</p>
   </div>
   <footer>Dock · <a href="https://trydock.ai">trydock.ai</a></footer>
 </div>
@@ -154,7 +154,7 @@ document.getElementById("f").addEventListener("submit", async (e) => {
   try {
     await fetch(HOOK, { method:"POST", mode:"no-cors", headers:{ "Content-Type":"text/plain" }, body: JSON.stringify(payload) });
     document.getElementById("f").style.display="none";
-    document.getElementById("doneText").textContent = "Thanks" + (first? ", " + first : "") + "! You picked " + choice.name + " from " + choice.from + ". We'll place the order and it'll arrive before the holidays.";
+    document.getElementById("doneText").textContent = "Thanks" + (first? ", " + first : "") + "! You picked " + choice.name + " from " + choice.from + ". We'll place the order and ship it right away.";
     document.getElementById("done").style.display="block";
     window.scrollTo({top: document.getElementById("done").offsetTop - 20, behavior:"smooth"});
   } catch (x) {
